@@ -118,7 +118,6 @@ const lines=['Forventet ankomst: et sted mellem nu og aldrig.',
   'Solen står lavt og blænder toget. Det er lidt fornærmet.',
   'Letbanen er erstattet af togbus. Togbussen er erstattet af taxa. Taxaen er erstattet af dine ben.',
   'Vi havde en IT-fejl. Vi prøvede at slukke og tænde igen. Nu er den bare slukket.',
-  'Det er fredag. Toget har taget tidligt fri.',
   'Vi afventer gode råd fra en ekspert i Bergen.',
   'Rettidighed i midtbyen: fremragende. Desværre skal du ikke til midtbyen.',
   'Toget har set vejrudsigten og er blevet nervøst.',
@@ -134,6 +133,7 @@ const lines=['Forventet ankomst: et sted mellem nu og aldrig.',
   'Togene er schweiziske og helt klar. Skinnerne er italienske og stadig ved at overveje det.',
   'Signalet synger opera i stedet for at skifte til grønt. Tredje akt varer cirka 40 minutter.',
   'Køreledningen fik at vide, at Aarhus kaldes Smilets By. Den troede, det betød sol.'];
+const friday=['Det er fredag. Toget har taget tidligt fri.'];
 let rot=0,spins=0,bag=[];
 btn.addEventListener('click',()=>{
   btn.disabled=true;
@@ -145,8 +145,8 @@ btn.addEventListener('click',()=>{
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(()=>{
     spins++;
-    if(!bag.length)bag=lines.map((_,k)=>k).sort(()=>Math.random()-.5);const i=bag.pop();
-    res.innerHTML=`<b>MÅSKE</b><p>${lines[i]}</p>`;
+    if(!bag.length){const pool=new Date().getDay()===5?lines.concat(friday):lines;bag=pool.slice().sort(()=>Math.random()-.5)}const line=bag.pop();
+    res.innerHTML=`<b>MÅSKE</b><p>${line}</p>`;
     document.getElementById('tSpins').textContent='Spin: '+spins;
     document.getElementById('tMaybe').textContent='MÅSKE: '+spins;
     btn.disabled=false;btn.textContent='SPIN IGEN';
