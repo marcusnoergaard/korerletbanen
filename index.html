@@ -22,7 +22,18 @@ header{padding:16px clamp(16px,4vw,40px);display:flex;justify-content:space-betw
 .logo span{color:var(--maybe)}
 .status{font-size:14px;font-weight:500;opacity:.8}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,4vw,48px);align-items:center;max-width:1240px;margin:0 auto;padding:8px clamp(16px,4vw,40px) 32px;width:100%}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+main{grid-template-areas:"wheel intro" "wheel ctrl";align-content:center}
+.intro{grid-area:intro;align-self:end}.ctrl{grid-area:ctrl;align-self:start}.wheelbox{grid-area:wheel}
+@media(max-width:760px){
+main{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "wheel" "ctrl";gap:14px;padding-top:0;align-content:start}
+header{padding-block:10px}.status{display:none}
+.intro h1{font-size:30px;margin:0;text-align:center}.lede{display:none}
+.wheelbox{width:min(100%,46vh,420px)}
+.pin{border-left-width:14px;border-right-width:14px;border-top-width:26px}
+button{width:100%;font-size:24px;min-height:62px}
+.result{margin-top:16px;min-height:0;padding:14px 16px}
+.tally{justify-content:center}
+}
 .wheelbox{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto}
 #wheel{width:100%;height:100%;display:block;transition:transform 5.2s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 10px 0 rgba(0,0,0,.18))}
 .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--ink);z-index:2}
@@ -50,16 +61,18 @@ footer{padding:16px clamp(16px,4vw,40px);font-size:13px;opacity:.75;text-align:c
     <svg id="wheel" viewBox="-100 -100 200 200" role="img" aria-label="Lykkehjul med felterne JA, NEJ og et meget lille felt MÅSKE"></svg>
     <div class="hub">Kører<br>den?</div>
   </div>
-  <section>
+  <div class="intro">
     <h1>Kører letbanen i dag?</h1>
     <p class="lede">Slip for at tjekke driftsinfo. Spin hjulet, og få et præcist og videnskabeligt svar på, om du kommer på arbejde.</p>
+  </div>
+  <div class="ctrl">
     <button id="spin">SPIN</button>
     <div class="result" id="result" aria-live="polite">
       <b>…</b>
       <p>Tryk på SPIN for at få dagens driftsstatus.</p>
     </div>
     <div class="tally"><span id="tSpins">Spin: 0</span><span>JA: 0</span><span>NEJ: 0</span><span id="tMaybe">MÅSKE: 0</span></div>
-  </section>
+  </div>
 </main>
 <footer>Satire og pjat. Ikke tilknyttet nogen trafikselskaber. Hjulet er 100 % ærligt, mere eller mindre.</footer>
 <script>
