@@ -26,9 +26,9 @@ main{grid-template-areas:"wheel intro" "wheel ctrl";align-content:center}
 .intro{grid-area:intro;align-self:end}.ctrl{grid-area:ctrl;align-self:start}.wheelbox{grid-area:wheel}
 @media(max-width:760px){
 main{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "wheel" "ctrl";gap:14px;padding-top:0;align-content:start}
-header{padding-block:10px}.status{display:none}
-.intro h1{font-size:30px;margin:0;text-align:center}.lede{display:none}
-.wheelbox{width:min(100%,46vh,420px)}
+header{padding-block:8px;gap:2px;flex-direction:column;align-items:center;text-align:center}.status{font-size:13px}
+.intro{text-align:center}.intro h1{font-size:30px;margin:0 0 4px}.lede{font-size:15px;line-height:1.4;margin:0 auto}
+.wheelbox{width:min(100%,40vh,420px)}
 .pin{border-left-width:14px;border-right-width:14px;border-top-width:26px}
 button{width:100%;font-size:24px;min-height:62px}
 .result{margin-top:16px;min-height:0;padding:14px 16px}
