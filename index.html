@@ -47,6 +47,7 @@ button:focus-visible{outline:3px solid var(--maybe);outline-offset:4px}
 .result{margin-top:24px;background:var(--card);border-radius:20px;padding:20px 22px;min-height:120px;border:3px solid var(--ink)}
 .result b{display:block;font-size:clamp(30px,5vw,44px);line-height:1;color:var(--maybe);font-weight:900;margin-bottom:6px}
 .result p{margin:0}
+.result.special{background:var(--maybe);color:#fff;border-color:var(--ink)}.result.special b{color:#fff}
 .tally{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;font-weight:800;font-size:15px}
 .tally span{background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:4px 14px}
 footer{padding:16px clamp(16px,4vw,40px);font-size:13px;opacity:.75;text-align:center}
@@ -131,6 +132,10 @@ const lines=['Forventet ankomst: et sted mellem nu og aldrig.',
   'Signalerne kører på italiensk tid. Toget kommer, når det kommer.',
   'Køreledningen har hjemve og nægter at lede strøm, før den får pasta.',
   'Togene er schweiziske og helt klar. Skinnerne er italienske og stadig ved at overveje det.'];
+const milestones={
+  20:['MÅÅÅÅSKE','20. spin. Hjulet er ved at blive lidt træt af dig. Svaret er stadig måske, det er bare blevet længere.'],
+  50:['MÅSKE?!','50 spin. Hjulet har opgivet og ringet til kontrolcentret. De svarede også måske.']
+};
 const friday=['Det er fredag. Toget har taget tidligt fri.'];
 let rot=0,spins=0,bag=[];
 btn.addEventListener('click',()=>{
@@ -143,8 +148,9 @@ btn.addEventListener('click',()=>{
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(()=>{
     spins++;
-    if(!bag.length){const pool=new Date().getDay()===5?lines.concat(friday):lines;bag=pool.slice().sort(()=>Math.random()-.5)}const line=bag.pop();
-    res.innerHTML=`<b>MÅSKE</b><p>${line}</p>`;
+    if(!bag.length){const pool=new Date().getDay()===5?lines.concat(friday):lines;bag=pool.slice().sort(()=>Math.random()-.5)}const line=bag.pop(),ms=milestones[spins];
+    res.innerHTML=ms?`<b>${ms[0]}</b><p>${ms[1]}</p>`:`<b>MÅSKE</b><p>${line}</p>`;
+    res.classList.toggle('special',!!ms);
     document.getElementById('tSpins').textContent='Spin: '+spins;
     document.getElementById('tMaybe').textContent='MÅSKE: '+spins;
     btn.disabled=false;btn.textContent='SPIN IGEN';
